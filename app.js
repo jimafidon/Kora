@@ -5,7 +5,7 @@ import express from "express";
 import methodOverride from "method-override";
 import { fileURLToPath } from "url";
 import path from "path";
-import postRoutes from "./routes/posts.js";
+import postRoutes from "./models/posts.js";
 import connectDB from "./db/connect.js";
 
 

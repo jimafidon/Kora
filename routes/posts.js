@@ -1,54 +1,19 @@
 import express from "express";
-import { v4 as uuid } from "uuid";
+import Post from "../models/Post.js";
 
 const router = express.Router();
 
-// Fake database
-let posts = [
-  {
-    id: uuid(),
-    username: "jennifer",
-    content: "Hello world! This is my first post 🚀",
-  },
-];
-
-// INDEX
-router.get("/", (req, res) => {
-  res.render("index.ejs", { posts });
+// GET /posts - show all posts
+router.get("/", async (req, res) => {
+  const posts = await Post.find().sort({ createdAt: -1 });
+  res.render("index", { posts });
 });
 
-// NEW
-router.get("/new", (req, res) => {
-  res.render("new");
-});
+// POST /posts - create a post
+router.post("/", async (req, res) => {
+  const { content, author } = req.body;
 
-// CREATE
-router.post("/", (req, res) => {
-  const { username, content } = req.body;
-  posts.push({ id: uuid(), username, content });
-  res.redirect("/posts");
-});
-
-// EDIT
-router.get("/:id/edit", (req, res) => {
-  const { id } = req.params;
-  const post = posts.find((p) => p.id === id);
-  res.render("edit", { post });
-});
-
-// UPDATE
-router.put("/:id", (req, res) => {
-  const { id } = req.params;
-  const { content } = req.body;
-  const post = posts.find((p) => p.id === id);
-  post.content = content;
-  res.redirect("/posts");
-});
-
-// DELETE
-router.delete("/:id", (req, res) => {
-  const { id } = req.params;
-  posts = posts.filter((p) => p.id !== id);
+  await Post.create({ content, author });
   res.redirect("/posts");
 });
 
