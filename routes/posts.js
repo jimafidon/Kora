@@ -1,5 +1,5 @@
 import express from "express";
-import Post from "../models/Post.js";
+import Post from "../models/posts.js";
 
 const router = express.Router();
 
@@ -12,7 +12,6 @@ router.get("/", async (req, res) => {
 // POST /posts - create a post
 router.post("/", async (req, res) => {
   const { content, author } = req.body;
-
   await Post.create({ content, author });
   res.redirect("/posts");
 });

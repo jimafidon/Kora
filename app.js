@@ -5,7 +5,7 @@ import express from "express";
 import methodOverride from "method-override";
 import { fileURLToPath } from "url";
 import path from "path";
-import postRoutes from "./models/posts.js";
+import postRoutes from "./routes/posts.js";
 import connectDB from "./db/connect.js";
 
 
@@ -19,11 +19,10 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "public")));
 
-
-// Connect to MongoDB
 
 // Routes
 app.use("/posts", postRoutes);
